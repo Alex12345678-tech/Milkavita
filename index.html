@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Станция обезжелезивания | H-IF-HWO 1500 | Техническое решение</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+            background: #eef5fc;
+            color: #102b3f;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #d4e2ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #1f6e8c; border-radius: 10px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .hero {
+            background: linear-gradient(125deg, #083344 0%, #0f4c5f 55%, #1b6b85 100%);
+            border-radius: 2.5rem;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(91,192,190,0.25) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero:hover { transform: translateY(-4px); }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; line-height: 1.2; }
+        .hero .sub { font-size: 1.3rem; opacity: 0.95; border-left: 5px solid #5bc0be; padding-left: 1.2rem; margin-top: 0.5rem; font-weight: 400; }
+        .section-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05), 0 5px 12px rgba(0,0,0,0.03);
+            padding: 2.2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s cubic-bezier(0.2,0.9,0.4,1.1);
+            border: 1px solid rgba(80,160,180,0.2);
+        }
+        .section-card:hover { transform: translateY(-6px); box-shadow: 0 25px 40px -12px rgba(0,60,80,0.2); border-color: rgba(44,155,155,0.4); }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0B2B40, #1F6E8C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-left: 6px solid #2c9b9b;
+            padding-left: 1.3rem;
+        }
+        .section-title i { background: linear-gradient(145deg, #2c9b9b, #0f5b6e); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: 1.8rem; }
+        h3 { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 1rem; color: #155f7c; display: flex; align-items: center; gap: 10px; }
+        h4 { font-weight: 700; font-size: 1.25rem; margin: 1.2rem 0 0.6rem; color: #1c6f8c; display: flex; align-items: center; gap: 8px; }
+        .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .tech-specs { background: linear-gradient(120deg, #eef6fc, #ffffff); border-radius: 1.5rem; padding: 1.3rem 1.8rem; margin: 1.2rem 0; border: 1px solid #cde4f0; }
+        .spec-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #bfd9e8; padding: 0.7rem 0; font-size: 0.95rem; }
+        .spec-label { font-weight: 700; color: #155f7c; }
+        .equipment-list { list-style: none; padding: 0; }
+        .equipment-list li { padding: 0.6rem 0; border-bottom: 1px solid #e9f0f5; display: flex; gap: 0.8rem; align-items: baseline; }
+        .equipment-list li i { color: #2c9b9b; width: 1.6rem; font-size: 1.1rem; margin-top: 0.2rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        th { background: linear-gradient(120deg, #d4eaf3, #c2dfed); text-align: left; padding: 1rem 1.2rem; font-weight: 700; color: #083344; }
+        td { padding: 0.9rem 1.2rem; border-bottom: 1px solid #e2edf5; background-color: white; }
+        .image-item { border-radius: 1.5rem; overflow: hidden; transition: all 0.3s ease; cursor: pointer; background: #f1f8fe; box-shadow: 0 8px 20px rgba(0,0,0,0.08); margin: 0.5rem 0; }
+        .image-item img { width: 100%; display: block; transition: transform 0.4s ease; }
+        .image-item:hover img { transform: scale(1.02); }
+        .image-caption { text-align: center; font-size: 0.75rem; padding: 8px; color: #2c6e9e; font-weight: 500; background: #eef3fa; }
+        .info-card { background: linear-gradient(145deg, #f4fafd, #eaf2f8); border-radius: 1.5rem; padding: 1.8rem 1.5rem; text-align: center; border: 1px solid #cde2ef; box-shadow: 0 6px 14px rgba(0,0,0,0.02); margin: 0.5rem 0; }
+        .info-card i { font-size: 2.8rem; color: #2c9b9b; margin-bottom: 1rem; }
+        .info-card h5 { font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0; color: #0f5c78; }
+        .badge { background: linear-gradient(135deg, #e2f0f7, #d1e6f0); color: #0f5c78; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        footer { text-align: center; padding: 2.2rem 0 1.2rem; font-size: 0.85rem; color: #2f7d9c; border-top: 2px solid #cde2ef; margin-top: 1rem; }
+        .flex-equipment { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); backdrop-filter: blur(8px); align-items: center; justify-content: center; cursor: pointer; }
+        .modal-content { max-width: 85%; max-height: 85%; border-radius: 20px; box-shadow: 0 0 30px rgba(0,0,0,0.4); }
+        .close-modal { position: absolute; top: 25px; right: 35px; color: white; font-size: 40px; font-weight: bold; transition: 0.2s; }
+        .close-modal:hover { color: #5bc0be; }
+        @media (max-width: 680px) { .container { padding: 1rem; } .hero h1 { font-size: 1.9rem; } .section-title { font-size: 1.6rem; } .section-card { padding: 1.4rem; } .hero { padding: 2rem 1.2rem; } }
+        /* уменьшенная картинка фильтра */
+        .filter-small-img { max-width: 280px; margin: 0 auto; display: block; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero" data-aos="fade-up" data-aos-duration="800">
+        <div class="hero-badge"><i class="fas fa-tint"></i>  Технологическое решение | Полная автоматизация</div>
+        <h1>Станция обезжелезивания <br>типа H-IF-HWO 1500</h1>
+        <div class="sub">⚡ Производительность 100,0 м³/час · Безреагентная очистка · Автоматизация под ключ</div>
+    </div>
+
+    <!-- Технологическая схема -->
+    <div class="section-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="section-title"><i class="fas fa-chalkboard-user"></i> Технологическая схема</div>
+        <div class="image-item" onclick="openModal('image1.PNG')">
+            <img src="image1.PNG" alt="Технологическая схема" style="max-width:100%; cursor:pointer; border-radius:12px;">
+            <div class="image-caption">🔍 Нажмите для увеличения — схема технологического процесса</div>
+        </div>
+        <p class="badge" style="margin-top: 1rem;"><i class="fas fa-diagram-project"></i> Схема включает: аэрационный смеситель, 6 напорных фильтров d1500мм, УФ-установку, резервуар ЧВ, промывные насосы</p>
+    </div>
+
+    <!-- 1. ПРЕДЛАГАЕМОЕ РЕШЕНИЕ -->
+    <div class="section-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="section-title"><i class="fas fa-flask"></i> Предлагаемое решение</div>
+        <p><strong><i class="fas fa-certificate"></i> Гарантия качества:</strong> очищенная вода соответствует СанПиН 10‑124 РБ 99. Безреагентный метод — фильтрование на фильтрующей загрузке с последующим обеззараживанием на УФ-установке.</p>
+        <h3><i class="fas fa-water"></i> Описание технологической схемы</h3>
+        <p>Аэрационный смеситель и напорные фильтры обезжелезивания воды в количестве 6 шт. обеспечивают очистку исходной воды. Управление работой фильтров осуществляется с помощью шкафа управления и автоматизации. Каждый фильтр оборудован пневматическими клапанами. Оборудование работает полностью в автоматическом режиме и не требует постоянного присутствия обслуживающего персонала.</p>
+        <p>Исходная вода от водозаборной скважины насосами первого подъема проходит через аэрационный смеситель, где обогащается кислородом воздуха. Аэрированная вода поступает в напорные фильтры обезжелезивания. В самой высшей точке фильтров установлены воздухосбросные клапаны DOROT. Прохождение аэрированной воды через корпус фильтра с фильтрующей загрузкой способствует удалению железа. Вода в нисходящем направлении проходит через фильтрующие материалы — очищается.</p>
+        <div class="tech-specs">
+            <div class="spec-item"><span class="spec-label">🏭 Линейная скорость фильтрации:</span><span>9,5 м/ч (6 фильтров Ø1500мм, S=1,76 м²/шт)</span></div>
+            <div class="spec-item"><span class="spec-label">⏱️ Длительность фильтроцикла:</span><span>≈72 часа (уточняется при пусконаладке)</span></div>
+            <div class="spec-item"><span class="spec-label">🔄 Промывка:</span><span>Водяная, обратным током (без воздуходувки), расход 62 м³/ч, скорость 35 м/ч, объём на фильтр ≤8,2 м³</span></div>
+            <div class="spec-item"><span class="spec-label">📉 Потери напора:</span><span>не более 0,1 МПа</span></div>
+            <div class="spec-item"><span class="spec-label">⏲️ Длительность промывки:</span><span>8-10 минут (уточняется при пусконаладке)</span></div>
+        </div>
+        <p>Фильтры промываются очищенной водой из резервуара чистой воды по сигналу блока управления, поочерёдно. На время промывки выход очищенной воды из станции перекрывается, также необходимо отключение скважинного насоса. Промывка фильтров — только водяная (воздуходувка не требуется) в обратном направлении. Сброс промывочной воды производится в канализацию.</p>
+        <p><strong>Фильтрующая загрузка DIAMIX Aqua</strong> (кизельгур, инфузорная земля) — осадочная горная порода, состоящая преимущественно из останков диатомовых водорослей. Диатомит обладает большой пористостью, способностью к адсорбции, кислотостойкостью, тугоплавкостью, обеспечивает безреагентное удаление железа. Химически диатомит более чем на 80% состоит из водного кремнезёма (опала).</p>
+    </div>
+
+    <!-- 2. СПИСОК ОБОРУДОВАНИЯ -->
+    <div class="section-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="section-title"><i class="fas fa-microchip"></i> Состав оборудования</div>
+        <table>
+            <thead><tr><th colspan="2"><i class="fas fa-cogs"></i> Фильтрация и ключевые компоненты</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Фильтр напорный</strong></td><td>6 шт. d=1500 мм, высота 2450 мм, сталь Ст3 с антикорр. покрытием</td></tr>
+                <tr><td><strong>Клапан пневматический</strong></td><td>24 шт.</td></tr>
+                <tr><td><strong>DIAMIX Aqua (загрузка)</strong></td><td>14 900 л.</td></tr>
+                <tr><td><strong>Щебень (поддерживающий слой)</strong></td><td>3400 кг.</td></tr>
+                <tr><td><strong>Компрессор безмасляный</strong></td><td>2 шт. ELAND EL-5024OF PRO (раб. + рез.)</td></tr>
+                <tr><td><strong>Клапан воздухосбросный</strong></td><td>7 шт. DOROT</td></tr>
+                <tr><td><strong>Насосы промывные</strong></td><td>2 шт. Pedrollo F50/160B (Q=64 м³/ч, H=25 м)</td></tr>
+                <tr><td><strong>Расходомер-счетчик воды ультразвуковой</strong></td><td>3 шт. ВИРС-У DN100, макс. расход 120 м³/ч</td></tr>
+                <tr><td><strong>УФ-установка обеззараживания (рабочая)</strong></td><td>1 шт. расход ≥120 м³/ч, доза 25 мДж/см², τ=85%, амальгамные лампы</td></tr>
+                <tr><td><strong>Аэрационная установка</strong></td><td>1 компл. (статический смеситель ПВХ DN65)</td></tr>
+                <tr><td><strong>Щит управления станцией</strong></td><td>1 шт. (АСУ ТП, диспетчеризация, SCADA)</td></tr>
+                <tr><td><strong>Шкаф управления насосами</strong></td><td>2 шт.</td></tr>
+                <tr><td><strong>Манометры давления / Пробоотборные краны</strong></td><td>комплект</td></tr>
+                <tr><td><strong>Комплектующие</strong></td><td>трубопроводы, арматура, фитинги, водомерные узлы</td></tr>
+            </tbody>
+        </table>
+        <p><i class="fas fa-tint" style="color:#2c9b9b"></i> Резервуар чистой воды 20 000 л (горизонтальный, с датчиками уровня и переливом) входит в комплект автоматизации.</p>
+    </div>
+
+    <!-- ШКАФ УПРАВЛЕНИЯ И АВТОМАТИЗАЦИЯ (расширено из документа) -->
+    <div class="section-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="section-title"><i class="fas fa-tachometer-alt"></i> Шкаф управления и автоматизация</div>
+        <p>Шкаф управления обеспечивает полностью автоматический режим без постоянного присутствия персонала. Состоит из электронного блока и пневматической части (пневмораспределители FESTO, Германия). Пневматическая часть состоит из плит для группового монтажа пневмораспределителей с катушками управления. На боковой стенке расположены цанговые фитинги для подключения сжатого воздуха.</p>
+        <div class="grid-2col">
+            <div>
+                <h4><i class="fas fa-microphone-alt"></i> Функции управления</h4>
+                <ul class="equipment-list">
+                    <li><i class="fas fa-check"></i>Регенерация по времени, объёму воды или внешнему сигналу</li>
+                    <li><i class="fas fa-check"></i>Ручной режим (постадийно) для каждого фильтра</li>
+                    <li><i class="fas fa-check"></i>Автоматическая ротация насосов и резервирование</li>
+                    <li><i class="fas fa-check"></i>Запрет регенерации, отложенный пуск</li>
+                    <li><i class="fas fa-check"></i>Сохранение параметров в энергонезависимой памяти</li>
+                    <li><i class="fas fa-check"></i>Выдача управляющего сигнала на останов насоса скважины</li>
+                    <li><i class="fas fa-check"></i>Местное управление электродвигателями промывочных насосов</li>
+                    <li><i class="fas fa-check"></i>Автоматическое включение резервного насоса при отказе рабочего</li>
+                </ul>
+            </div>
+            <div>
+                <h4><i class="fas fa-chart-line"></i> Диспетчеризация (SCADA)</h4>
+                <ul class="equipment-list">
+                    <li><i class="fas fa-chart-simple"></i>Давление на входе/выходе, расходы (исходной, чистой, промывной)</li>
+                    <li><i class="fas fa-chart-simple"></i>Температура в павильоне, затопление, несанкционированный доступ</li>
+                    <li><i class="fas fa-chart-simple"></i>Состояние насосов, компрессоров, задвижек (открыто/закрыто)</li>
+                    <li><i class="fas fa-chart-simple"></i>Наработка электродвигателя, рабочие токи, активная мощность, аварийные события</li>
+                    <li><i class="fas fa-chart-simple"></i>Показания электросчетчиков, расходомеров</li>
+                    <li><i class="fas fa-chart-simple"></i>Протоколы Modbus, Profibus, МЭК-104, исходный код передаётся заказчику</li>
+                    <li><i class="fas fa-chart-simple"></i>Архивирование данных, построение отчётов по наработке оборудования</li>
+                </ul>
+            </div>
+        </div>
+        <div class="tech-specs">
+            <div class="spec-item"><span class="spec-label">✅ Гарантия на оборудование</span><span>24 месяца с момента ввода в эксплуатацию</span></div>
+            <div class="spec-item"><span class="spec-label">📜 Сертификация</span><span>АСУ ТП имеет сертификат соответствия</span></div>
+            <div class="spec-item"><span class="spec-label">💻 Языки программирования</span><span>IEC 61131-3, открытые протоколы</span></div>
+            <div class="spec-item"><span class="spec-label">🖥️ SCADA</span><span>Установка и настройка ПО на АРМ диспетчера, мнемосхема с картой станций</span></div>
+        </div>
+    </div>
+
+    <!-- ФИЛЬТР НАПОРНЫЙ (уменьшенная картинка) -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-filter"></i> Фильтр напорный (d1500 мм)</div>
+        <div class="grid-2col">
+            <div>
+                <p><strong>Корпус:</strong> сталь Ст3, толщина 5 мм, антикоррозийное покрытие. Рабочее давление до 6 бар, максимальное 10 бар. Максимальная рабочая температура +50°С.</p>
+                <ul class="equipment-list">
+                    <li><i class="fas fa-arrow-down"></i>Дренажно-распределительное устройство: ложное дно 16 мм со щелевыми колпачками (щель 0,4 мм, суммарная площадь щелей 4,68 см²)</li>
+                    <li><i class="fas fa-sync-alt"></i>Регенерация обратным током воды (снизу-вверх)</li>
+                    <li><i class="fas fa-door-open"></i>Два обслуживающих люка (загрузка/выгрузка материала без демонтажа): верхний для засыпки, нижний ревизионный для контроля уровня</li>
+                    <li><i class="fas fa-wind"></i>Пневмоклапаны и воздухосбросники в верхних точках</li>
+                    <li><i class="fas fa-paint-bucket"></i>Внутренняя окраска: эпоксидная грунтовка ЭП-0607 (2 слоя) + пищевая эмаль УР-1604 (белый). Наружная: грунтовка PROTECTOR EP-02 + полиуретановая эмаль RAL 5005 (сигнальный синий)</li>
+                    <li><i class="fas fa-check"></i>Предусмотрен режим «байпаса» для ручной регенерации</li>
+                </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div class="image-item filter-small-img" onclick="openModal('image2.PNG')" style="max-width: 260px; margin: 0 auto;">
+                    <img src="image2.PNG" alt="Фильтр напорный" style="width: 100%;">
+                    <div class="image-caption">Фильтр напорный Ø1500 мм</div>
+                </div>
+                <div class="info-card" style="margin-top: 1rem; width: 100%;">
+                    <i class="fas fa-chart-line"></i>
+                    <h5>Технические характеристики</h5>
+                    <p>Диаметр 1500 мм · Высота 2450 мм<br>Площадь фильтрации 1,76 м²<br>Фальшдно 16 мм, щелевые колпачки ИП 163.00-90<br>Скорость фильтрования соответствует СН 4.01.01-2019</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Компрессор ELAND и клапан DOROT (добавлены детали) -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-compress-alt"></i> Компрессорное оборудование и воздухосброс</div>
+        <div class="grid-2col">
+            <div>
+                <h4>ELAND EL-5024OF PRO (безмасляный)</h4>
+                <div class="tech-specs">
+                    <div class="spec-item"><span class="spec-label">Производительность</span><span>300 л/мин</span></div>
+                    <div class="spec-item"><span class="spec-label">Давление</span><span>8 атм</span></div>
+                    <div class="spec-item"><span class="spec-label">Мощность</span><span>1,8 кВт / 2,4 л.с.</span></div>
+                    <div class="spec-item"><span class="spec-label">Ресивер</span><span>50 л</span></div>
+                    <div class="spec-item"><span class="spec-label">Уровень шума</span><span>65 дБ</span></div>
+                    <div class="spec-item"><span class="spec-label">Напряжение</span><span>220 В</span></div>
+                    <div class="spec-item"><span class="spec-label">Вес</span><span>38 кг</span></div>
+                </div>
+                <p>Предусмотрена поочерёдная работа основного и резервного компрессора для равномерного расхода ресурса с выводом на верхний уровень. Для аэрации предусмотрена установка соленоидных электромагнитных клапанов.</p>
+                <div class="image-item" onclick="openModal('image4.PNG')"><img src="image4.PNG" alt="Компрессор ELAND"><div class="image-caption">Компрессор ELAND EL-5024OF PRO</div></div>
+            </div>
+            <div>
+                <h4><i class="fas fa-fan"></i> Воздухосбросный клапан DOROT</h4>
+                <p>Автоматическое удаление избытка воздуха из наивысшей точки системы, находящейся под давлением. Принцип работы: клапан открыт — выпуск воздуха; жидкость поступает, поднимает поплавок; поплавок в верхней позиции — система гибкого уплотнителя закрыта; скопление воздуха приводит к открытию отверстия до полного удаления.</p>
+                <div class="tech-specs">
+                    <div class="spec-item"><span class="spec-label">Основной поплавок</span><span>Запорная мембрана</span></div>
+                    <div class="spec-item"><span class="spec-label">Воздушный порт</span><span>Полностью автоматический</span></div>
+                </div>
+                <div class="image-item" onclick="openModal('image5.PNG')"><img src="image5.PNG" alt="Клапан DOROT"><div class="image-caption">Клапан DOROT</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Насосы промывные Pedrollo -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-water-pump"></i> Насосы промывные Pedrollo F50/160D</div>
+        <div class="grid-2col">
+            <div><ul class="equipment-list"><li><i class="fas fa-tachometer-alt"></i>Макс. расход 66 м³/ч</li><li><i class="fas fa-chart-line"></i>Рабочая точка: Q=64 м³/ч, H=25 м</li><li><i class="fas fa-plug"></i>Мощность 5,5 кВт, 2900 об/мин</li><li><i class="fas fa-ruler-combined"></i>Патрубки: DN65 (вход) / DN50 (выход)</li><li><i class="fas fa-bolt"></i>Напряжение 380 В, макс. давление 32 м.в.ст.</li></ul></div>
+            <div class="image-item" onclick="openModal('image6.PNG')"><img src="image6.PNG" alt="Насос Pedrollo"><div class="image-caption">Промывной насос Pedrollo</div></div>
+        </div>
+    </div>
+
+    <!-- УФ установка обеззараживания (расширено) -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-sun"></i> УФ-обеззараживание</div>
+        <p>Основная цель УФ-обеззараживания — уничтожение в воде вирусов и бактерий, способных вызвать инфекционные заболевания. Мутность, цветность, железо и взвешенные вещества препятствуют прохождению УФ-лучей, поэтому предварительная очистка воды перед УФ-установкой обеспечивает эффективную работу.</p>
+        <div class="image-item" onclick="openModal('image7.PNG')"><img src="image7.PNG" alt="УФ установка"><div class="image-caption">УФ-установка обеззараживания</div></div>
+        <table>
+            <tr><th>Параметр</th><th>Значение</th></tr>
+            <tr><td>Расход воды</td><td>не менее 120 м³/ч</td></tr>
+            <tr><td>Доза облучения</td><td>25 мДж/см²</td></tr>
+            <tr><td>Коэффициент пропускания УФ</td><td>≥80% (τ=85%)</td></tr>
+            <tr><td>Тип ламп</td><td>Амальгамные, срок службы 12 000–16 000 ч</td></tr>
+            <tr><td>Наличие резерва</td><td>1 раб. + 1 рез. на склад</td></tr>
+            <tr><td>Интерфейс управления</td><td>Русский язык, подключение к АСУ ТП</td></tr>
+        </table>
+        <p><i class="fas fa-shield-virus"></i> Система контроля УФ-интенсивности, блок химической промывки на каждой установке, возможность регулировки мощности ламп по внешнему сигналу, защита от ошибки оператора (включение химической промывки исключает запуск процесса во время работы ламп).</p>
+    </div>
+
+    <!-- Аэрационный смеситель (расширено) -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-bubbles"></i> Аэрационный смеситель</div>
+        <div class="grid-2col">
+            <div><p>Системы аэрации необходимы для окисления растворённого железа и марганца, а также вытеснения вредных газов (сероводород, аммиак) из воды. Статические смесители позволяют добиться тонкого диспергирования воздуха в воде, обеспечивая интенсивное растворение кислорода.</p>
+            <div class="tech-specs">
+                <div class="spec-item"><span class="spec-label">Материал</span><span>ПВХ</span></div>
+                <div class="spec-item"><span class="spec-label">Диаметр</span><span>DN65 (2½″)</span></div>
+                <div class="spec-item"><span class="spec-label">Диапазон расхода</span><span>10–60 м³/ч</span></div>
+                <div class="spec-item"><span class="spec-label">Рабочее давление</span><span>0,2–10,0 бар</span></div>
+                <div class="spec-item"><span class="spec-label">Температура</span><span>2–40°С</span></div>
+            </div>
+            <p>Управление соленоидным клапаном подачи воздуха по сигналу счетчика исходной воды. Отдельный смеситель на каждый фильтр. Предусмотрена система автоматического отключения компрессора при перебоях электричества или остановке скважинного насоса.</p></div>
+            <div><div class="image-item" onclick="openModal('image8.PNG')"><img src="image8.PNG" alt="Аэрационный смеситель"><div class="image-caption">Статический смеситель аэрации</div></div>
+            <div class="info-card"><i class="fas fa-chart-line"></i><h5>Размеры смесителя</h5><p>L1 = 900 мм, L2 = 642 мм</p></div></div>
+        </div>
+    </div>
+
+    <!-- КОНТРОЛЬ РАСХОДА И РЕЗЕРВУАР ЧВ -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-chart-simple"></i> Контроль расхода и резервуар чистой воды</div>
+        <div class="grid-2col">
+            <div>
+                <h4><i class="fas fa-microchip"></i> Расходомер ВИРС-У ультразвуковой</h4>
+                <div class="info-card" style="text-align:left">
+                    <i class="fas fa-waveform"></i>
+                    <ul class="equipment-list" style="margin-top: 0.5rem;">
+                        <li><i class="fas fa-ruler"></i>DN100, макс. расход 120 м³/ч</li>
+                        <li><i class="fas fa-chart-simple"></i>3 шт: учёт исходной, очищенной и промывной воды</li>
+                        <li><i class="fas fa-check-circle"></i>Ультразвуковой принцип измерения</li>
+                        <li><i class="fas fa-chart-line"></i>Высокая точность, импульсный выход</li>
+                    </ul>
+                </div>
+                <div class="badge"><i class="fas fa-tachometer-alt"></i> ВИРС-У — сертифицированный прибор учёта</div>
+            </div>
+            <div>
+                <h4><i class="fas fa-database"></i> Резервуар чистой воды 20 000 л</h4>
+                <div class="info-card" style="text-align:left">
+                    <i class="fas fa-cylinder"></i>
+                    <ul class="equipment-list" style="margin-top: 0.5rem;">
+                        <li><i class="fas fa-arrows-alt-h"></i>Горизонтальный: длина 5,6 м, диаметр 2,4 м, высота 2,6 м</li>
+                        <li><i class="fas fa-wind"></i>Дыхательный клапан, проушины для перемещения</li>
+                        <li><i class="fas fa-water"></i>Датчики уровня: кондуктометрический (верх/низ) + гидростатический</li>
+                        <li><i class="fas fa-drain"></i>Дренаж и переливная труба Ду100, аварийный сброс в канализацию</li>
+                        <li><i class="fas fa-door-open"></i>Горловина диаметром 540 мм для обслуживания внутри</li>
+                    </ul>
+                </div>
+                <div class="badge"><i class="fas fa-check"></i> Объём обеспечивает промывку фильтров согласно ТЗ</div>
+            </div>
+        </div>
+        <p class="badge" style="margin-top: 1rem;"><i class="fas fa-chart-line"></i> Полный контроль уровня, интеграция с SCADA, аварийная сигнализация</p>
+    </div>
+
+    <!-- DIAMIX Aqua подробно -->
+    <div class="section-card" data-aos="fade-up">
+        <div class="section-title"><i class="fas fa-gem"></i> Фильтрующая загрузка DIAMIX Aqua</div>
+        <p>Природный алюмосиликатный сорбент (кизельгур, инфузорная земля, горная мука, целит) — осадочная горная порода, состоящая преимущественно из останков диатомовых водорослей. Химически диатомит более чем на 80% состоит из водного кремнезёма (опала).</p>
+        <div class="flex-equipment">
+            <span class="badge">🌿 Экологичность</span>
+            <span class="badge">⚡ Высокая грязеёмкость</span>
+            <span class="badge">🔄 Без химической регенерации</span>
+            <span class="badge">🔥 Тугоплавкость и кислотостойкость</span>
+            <span class="badge">🔊 Слабая тепло- и звукопроводность</span>
+        </div>
+        <p><strong>Физические свойства:</strong> цвет белый, серый или розоватый; пустые створки образуют диатомовую породу — трепел; распадается на тонкие пластинки с опаловым цементом. Образуется из диатомитового ила, накопившегося в древних морях и озёрах.</p>
+    </div>
+
+    <!-- Гарантии и сервис -->
+    <div class="section-card" data-aos="fade-up" style="background: linear-gradient(130deg, #f0fafd, white);">
+        <div class="section-title"><i class="fas fa-certificate"></i> Надёжность и сервис</div>
+        <div class="flex-equipment">
+            <span class="badge"><i class="far fa-clock"></i> Гарантия 24 месяца</span>
+            <span class="badge"><i class="fas fa-chalkboard"></i> Пуско-наладочные работы</span>
+            <span class="badge"><i class="fas fa-charging-station"></i> Полная автоматизация</span>
+            <span class="badge"><i class="fas fa-chart-network"></i> SCADA с удалённым доступом</span>
+        </div>
+        <p>Передача исходного кода программ контроллера и SCADA-системы заказчику. Открытые протоколы (Modbus, Profibus, МЭК-104 и др.), интеграция в существующую диспетчерскую «Водоканал». Архивирование аварийных событий по технологическим и электрическим параметрам, отчёты по наработке оборудования с выбором периода.</p>
+        <p><i class="fas fa-ruler-combined"></i> Проект соответствует СН 4.01.01-2019, ТКП 43-2018 (33020) и СанПиН 10‑124 РБ 99.</p>
+    </div>
+
+    <footer>
+        <i class="fas fa-hard-hat"></i> Техническое решение H-IF-HWO 1500 · Производительность 100 м³/ч · Безреагентное обезжелезивание + УФ <br>
+        * Все представленные схемы являются оригинальными из проектной документации.
+    </footer>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 20 });
+    function openModal(imgSrc) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        if (modal && modalImg) { modal.style.display = "flex"; modalImg.src = imgSrc; }
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = "none"; }
+    document.addEventListener('keydown', function(e) { if(e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
